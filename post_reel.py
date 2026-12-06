@@ -130,6 +130,7 @@ def main():
             "media_type": "REELS",
             "video_url": video_url,
             "caption": full_caption,
+            "audio_name": "Scene Mera High",
             "share_to_feed": "true",
             "access_token": IG_ACCESS_TOKEN,
         },
