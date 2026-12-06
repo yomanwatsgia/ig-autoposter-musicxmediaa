@@ -2,9 +2,9 @@ name: Auto-Post Instagram Reels
 
 on:
   schedule:
-    - cron: '30 1 * * *'   # 7:00 AM IST + jitter
-    - cron: '0 7 * * *'    # 12:30 PM IST + jitter
-    - cron: '30 13 * * *'  # 7:00 PM IST + jitter
+    - cron: '30 23 * * *'  # 5:00 AM IST (window: 5-10 AM IST)
+    - cron: '30 6 * * *'   # 12:00 PM IST (window: 12-2 PM IST)
+    - cron: '30 13 * * *'  # 7:00 PM IST (window: 7-10 PM IST)
   workflow_dispatch:
     inputs:
       skip_jitter:

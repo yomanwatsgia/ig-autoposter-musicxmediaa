@@ -88,13 +88,20 @@ def api_request(url, data=None):
         return json.loads(resp.read().decode("utf-8"))
 
 
+from datetime import datetime, timezone, timedelta
+
 def main():
     if not SKIP_JITTER:
-        if random.random() < 0.15:
-            print("Randomly skipping this slot (15% anti-bot cadence).")
-            return
-        jitter_sec = random.randint(5 * 60, 90 * 60)
-        print(f"Sleeping {jitter_sec // 60}m {jitter_sec % 60}s for natural jitter...")
+        ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+        hour = ist_now.hour
+        if 4 <= hour < 10:
+            max_sec = 5 * 3600  # 5 AM - 10 AM IST
+        elif 11 <= hour < 14:
+            max_sec = 2 * 3600  # 12 PM - 2 PM IST
+        else:
+            max_sec = 3 * 3600  # 7 PM - 10 PM IST
+        jitter_sec = random.randint(60, max_sec - 60)
+        print(f"Sleeping {jitter_sec // 60}m {jitter_sec % 60}s for natural window timing...")
         time.sleep(jitter_sec)
 
     with open(POSTED_FILE, "r", encoding="utf-8") as f:
